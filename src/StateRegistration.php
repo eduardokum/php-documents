@@ -83,9 +83,11 @@ final class StateRegistration extends AbstractDocument
      */
     public function __construct(string $number, StateRegistration\StateInterface $state)
     {
+        // Normaliza antes de completar com zeros: estados com mais de um formato
+        // (ex.: Tocantins, 9 ou 11 dígitos) só definem o tamanho em normalizeNumber().
+        $number = $state->normalizeNumber($number);
         $len = $state->getLength();
         $number = strlen($number) < $len ? str_pad($number, $len, '0', STR_PAD_LEFT) : $number;
-        $number = $state->normalizeNumber($number);
         $this->state = $state;
         parent::__construct($number, $state->getLength(), $state->getNumberOfDigits(), $state->getState());
     }
